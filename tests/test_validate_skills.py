@@ -24,6 +24,10 @@ class SkillValidationTests(unittest.TestCase):
         errors = self.validate('---\nname: example\ndescription: Description\n---\n## Output\n\n## Example request\n')
         self.assertEqual(2, len(errors))
 
+    def test_headings_inside_fenced_code_are_not_sections(self):
+        errors = self.validate('---\nname: example\ndescription: Description\n---\n\n```md\n## Output\nExample\n## Example request\nPrompt\n```\n')
+        self.assertEqual(2, len(errors))
+
     def test_wrong_name_and_non_string_description(self):
         errors = self.validate('---\nname: wrong\ndescription: 123\n---\n## Output\nResult\n## Example request\nPrompt\n')
         self.assertEqual(2, len(errors))

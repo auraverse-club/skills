@@ -10,6 +10,27 @@ ROOT = Path(__file__).resolve().parent.parent
 NAME = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*\Z')
 
 
+def headings(body: str) -> list[tuple[str, str]]:
+    """Split a Markdown body into (heading, content) pairs, ignoring fenced code."""
+    pairs = []
+    title = None
+    content = []
+    in_fence = False
+    for line in body.splitlines():
+        if line.lstrip().startswith(('```', '~~~')):
+            in_fence = not in_fence
+        elif not in_fence and re.match(r'^ {0,3}##\s+', line):
+            if title is not None:
+                pairs.append((title, '\n'.join(content)))
+            title = line.strip().lstrip('#').strip().rstrip('#').strip()
+            content = []
+            continue
+        content.append(line)
+    if title is not None:
+        pairs.append((title, '\n'.join(content)))
+    return pairs
+
+
 def validate_skill(path: Path) -> list[str]:
     errors = []
     text = path.read_text(encoding='utf-8')
@@ -29,8 +50,7 @@ def validate_skill(path: Path) -> list[str]:
     if not isinstance(description, str) or not description.strip() or len(description) > 1024:
         errors.append(f'{path}: description must be a non-empty string of at most 1024 characters')
     body = text[match.end():]
-    sections = re.split(r'^##\s+(.+?)\s*$', body, flags=re.MULTILINE)
-    pairs = list(zip(sections[1::2], sections[2::2]))
+    pairs = headings(body)
     for label, titles in [('Example request', {'example request'}), ('Output', {'output', 'expected output'})]:
         if not any(title.strip().lower() in titles and content.strip() for title, content in pairs):
             errors.append(f'{path}: missing or empty {label} section')
