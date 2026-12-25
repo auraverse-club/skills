@@ -12,6 +12,7 @@ This repository contains reusable skills for career workflows such as reviewing 
 | [resume-job-fit-review](skills/resume-job-fit-review/SKILL.md) | Map a resume to a specific job description and identify evidence-backed strengths and gaps. |
 | [job-search-planner](skills/job-search-planner/SKILL.md) | Turn a target role, constraints, and experience into a practical weekly search plan. |
 | [company-culture-research](skills/company-culture-research/SKILL.md) | Research an employer's culture against a candidate's priorities with source-linked findings and verification questions. |
+| [career-search](skills/career-search/SKILL.md) | Help people run their own career searches, judge results, spot scams, and refine queries. Distinct from career-search-research, which delivers a researched answer. |
 | [career-search-research](skills/career-search-research/SKILL.md) | Research career questions with targeted searches and source checks to inform a job-search plan. |
 | [job-post-review](skills/job-post-review/SKILL.md) | Check a job listing for clarity, consistency, and verifiable details before the user applies. |
 | [referral-request-writer](skills/referral-request-writer/SKILL.md) | Draft specific, respectful referral requests based on a role and the user's real fit. |
